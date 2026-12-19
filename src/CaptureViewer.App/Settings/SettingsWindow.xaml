@@ -1,0 +1,399 @@
+<Window x:Class="CaptureViewer.App.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:ClassModifier="internal"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="CaptureViewer 설정" Width="490" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{DynamicResource AppBg}"
+        TextOptions.TextFormattingMode="Display"
+        FontFamily="{DynamicResource UiFont}">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="40" GlassFrameThickness="0" CornerRadius="0"
+                            ResizeBorderThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- 줄: 왼쪽 이름 · 오른쪽 값 -->
+            <Style x:Key="RowLabel" TargetType="TextBlock" BasedOn="{StaticResource LabelText}">
+                <Setter Property="Width" Value="86"/>
+            </Style>
+            <!-- 탭 안 첫 소제목 -->
+            <Style x:Key="SectionRow" TargetType="DockPanel">
+                <Setter Property="Margin" Value="0,18,0,10"/>
+            </Style>
+            <!-- 정보 탭 (사용자의 다른 툴 라이선스 카드와 같은 모양) -->
+            <Style x:Key="LicenseName" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="FontWeight" Value="Medium"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+            </Style>
+            <Style x:Key="LicenseText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextLabel}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="LineHeight" Value="17"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 머리줄 -->
+        <Border Grid.Row="0" BorderBrush="{DynamicResource DividerBorder}" BorderThickness="0,0,0,1" Padding="16,0,10,0">
+            <Grid Height="40">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE713;" FontSize="14"
+                               Foreground="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="설정" FontSize="13" FontWeight="Medium" Margin="9,0,0,0"
+                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    <TextBlock Text="바꾸면 바로 적용돼요" Style="{StaticResource SubText}"
+                               Foreground="{DynamicResource TextDim}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        FontFamily="{StaticResource IconFont}" Content="&#xE8BB;" FontSize="10"
+                        Click="BtnClose_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- 탭 (12-14 — 녹화가 들어오며 설정이 늘어 나눴다) -->
+        <Border Grid.Row="1" BorderBrush="{DynamicResource DividerBorder}" BorderThickness="0,0,0,1" Padding="10,0,10,0">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="TabVideo" GroupName="Tabs" Style="{StaticResource TabButton}" Content="영상" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabScreen" GroupName="Tabs" Style="{StaticResource TabButton}" Content="화면" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabSound" GroupName="Tabs" Style="{StaticResource TabButton}" Content="소리" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabRecord" GroupName="Tabs" Style="{StaticResource TabButton}" Content="녹화" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabKeys" GroupName="Tabs" Style="{StaticResource TabButton}" Content="단축키" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabAbout" GroupName="Tabs" Style="{StaticResource TabButton}" Content="정보" Checked="Tab_Checked"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 본문 — 탭 내용을 겹쳐 두고 고른 것만 보인다(Hidden 이라 창 높이는 가장 긴 탭에 맞춰 고정) -->
+        <Grid Grid.Row="2" Margin="16,0,16,14">
+
+            <!-- ═══ 영상 ═══ -->
+            <StackPanel x:Name="PageVideo">
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="입력" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="캡처 장치" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbDevice" Style="{StaticResource Combo}" SelectionChanged="CbDevice_SelectionChanged"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="해상도 · FPS" Style="{StaticResource RowLabel}"/>
+                    <Button x:Name="BtnApplyInput" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="적용"
+                            Margin="8,0,0,0" Height="30" Click="BtnApplyInput_Click"/>
+                    <ComboBox x:Name="CbMode" Style="{StaticResource Combo}" SelectionChanged="CbMode_SelectionChanged"/>
+                </DockPanel>
+                <TextBlock x:Name="TxtInputNow" Style="{StaticResource OptionDesc}" Margin="86,0,0,0"/>
+                <TextBlock x:Name="TxtInputWarn" Style="{StaticResource OptionDesc}" Margin="86,2,0,0"
+                           Foreground="{DynamicResource Amber}" Visibility="Collapsed"/>
+                <CheckBox x:Name="ChkAutoFps" Style="{StaticResource OptionCheck}" Margin="86,10,0,0"
+                          Checked="ChkAutoFps_Click" Unchecked="ChkAutoFps_Click">
+                    <StackPanel>
+                        <TextBlock Text="입력 FPS 자동 맞추기" Style="{StaticResource OptionTitle}"/>
+                        <TextBlock Text="콘솔이 60Hz 로 내보내면(PS4 · PS5 홈) 60 fps 로 받아요. 신호가 바뀌면 고른 FPS 로 다시 시도해요"
+                                   Style="{StaticResource OptionDesc}"/>
+                    </StackPanel>
+                </CheckBox>
+
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="색" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,10">
+                    <TextBlock Text="색 공식" Style="{StaticResource RowLabel}"/>
+                    <RadioButton x:Name="RbBt709" GroupName="Matrix" Style="{StaticResource OptionRadio}" Content="BT.709 (기본)" Checked="Color_Checked"/>
+                    <RadioButton x:Name="RbBt601" GroupName="Matrix" Style="{StaticResource OptionRadio}" Content="BT.601 (RECentral 에 가까움)" Checked="Color_Checked"/>
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock Text="범위" Style="{StaticResource RowLabel}"/>
+                    <RadioButton x:Name="RbLimited" GroupName="Range" Style="{StaticResource OptionRadio}" Content="제한 (기본)" Checked="Color_Checked"/>
+                    <RadioButton x:Name="RbFull" GroupName="Range" Style="{StaticResource OptionRadio}" Content="전체" Checked="Color_Checked"/>
+                </DockPanel>
+            </StackPanel>
+
+            <!-- ═══ 화면 ═══ -->
+            <StackPanel x:Name="PageScreen" Visibility="Hidden">
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="창" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="모드" Style="{StaticResource RowLabel}"/>
+                    <CheckBox x:Name="ChkFullscreen" Style="{StaticResource InlineCheck}" Content="전체 화면" Margin="0,0,18,0"
+                              Checked="ChkFullscreen_Click" Unchecked="ChkFullscreen_Click"/>
+                    <CheckBox x:Name="ChkTop" Style="{StaticResource InlineCheck}" Content="항상 위" Checked="ChkTop_Click" Unchecked="ChkTop_Click"/>
+                </DockPanel>
+                <TextBlock Text="창 크기는 1 · 2 · 3 키나 우클릭 메뉴로 원본 · 75% · 50% 로 바로 바꿔요" Style="{StaticResource OptionDesc}" Margin="86,4,0,0"/>
+
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="표시" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <CheckBox x:Name="ChkStats" Style="{StaticResource OptionCheck}" Margin="0,0,0,12" Checked="ChkStats_Click" Unchecked="ChkStats_Click">
+                    <StackPanel>
+                        <TextBlock Text="상태 패널 (Tab)" Style="{StaticResource OptionTitle}"/>
+                        <TextBlock Text="오른쪽 아래에 입력 · 표시 FPS, 소리 · 녹화 상태를 보여 줘요" Style="{StaticResource OptionDesc}"/>
+                    </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="ChkDedup" Style="{StaticResource OptionCheck}" Margin="0,0,0,12" Checked="ChkDedup_Click" Unchecked="ChkDedup_Click">
+                    <StackPanel>
+                        <TextBlock Text="겹친 장면 다시 그리지 않기" Style="{StaticResource OptionTitle}"/>
+                        <TextBlock Text="60fps 게임은 120Hz 신호에 같은 장면이 두 번씩 와요. 거르면 Lossless Scaling 이 실제 장면 FPS 로 잡아요 (60 / 225)"
+                                   Style="{StaticResource OptionDesc}"/>
+                    </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="ChkFg" Style="{StaticResource OptionCheck}" Checked="ChkFg_Click" Unchecked="ChkFg_Click">
+                    <StackPanel>
+                        <TextBlock Text="프레임 생성 (실험 · G)" Style="{StaticResource OptionTitle}"/>
+                        <TextBlock Text="NVIDIA FRUC 로 사이 장면을 만들어요. 번짐이 LS 보다 심해 평소엔 꺼 두고 LS 를 써요"
+                                   Style="{StaticResource OptionDesc}"/>
+                    </StackPanel>
+                </CheckBox>
+            </StackPanel>
+
+            <!-- ═══ 소리 ═══ -->
+            <StackPanel x:Name="PageSound" Visibility="Hidden">
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="소리" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="입력" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbAudioIn" Style="{StaticResource Combo}" SelectionChanged="CbAudioIn_SelectionChanged"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="출력 장치" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbAudio" Style="{StaticResource Combo}" SelectionChanged="CbAudio_SelectionChanged"/>
+                </DockPanel>
+                <DockPanel>
+                    <TextBlock Text="볼륨" Style="{StaticResource RowLabel}"/>
+                    <CheckBox x:Name="ChkMute" DockPanel.Dock="Right" Style="{StaticResource InlineCheck}" Content="음소거"
+                              Margin="14,0,0,0" VerticalAlignment="Center" Checked="ChkMute_Click" Unchecked="ChkMute_Click"/>
+                    <TextBlock x:Name="TxtVolume" DockPanel.Dock="Right" Style="{StaticResource SubText}" Width="34"
+                               TextAlignment="Right" VerticalAlignment="Center"/>
+                    <Slider x:Name="SlVolume" Style="{StaticResource VolumeSlider}" Minimum="0" Maximum="100"
+                            SmallChange="5" LargeChange="5" TickFrequency="5" IsSnapToTickEnabled="True"
+                            VerticalAlignment="Center" ValueChanged="SlVolume_ValueChanged"/>
+                </DockPanel>
+                <TextBlock Text="볼륨 · 음소거는 이 앱에서만이에요 (녹화에는 원래 크기로 들어가요)" Style="{StaticResource OptionDesc}" Margin="86,6,0,0"/>
+            </StackPanel>
+
+            <!-- ═══ 녹화 (12-14) ═══ -->
+            <StackPanel x:Name="PageRecord" Visibility="Hidden">
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="녹화" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="형식" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbRecCodec" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="화질" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbRecQuality" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="FPS" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbRecFps" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="해상도" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbRecHeight" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <TextBlock x:Name="TxtRecRate" Style="{StaticResource OptionDesc}" Margin="86,0,0,10"/>
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="저장 폴더" Style="{StaticResource RowLabel}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="열기" Margin="6,0,0,0" Height="30" Click="BtnOpenFolder_Click"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="바꾸기" Margin="8,0,0,0" Height="30" Click="BtnPickFolder_Click"/>
+                    <!-- 경로는 Segoe UI 로 — 나눔바른고딕 · 맑은 고딕은 한국어 환경에서 \ 를 ₩ 로 그린다 (한글은 글꼴 대체로 나온다) -->
+                    <TextBlock x:Name="TxtRecFolder" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource TextBody}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <TextBlock x:Name="TxtFolderSummary" Style="{StaticResource OptionDesc}" Margin="86,2,0,0"/>
+                <DockPanel Margin="0,10,0,0">
+                    <TextBlock Text="스크린샷" Style="{StaticResource RowLabel}"/>
+                    <CheckBox x:Name="ChkShotClipboard" Style="{StaticResource InlineCheck}" Content="클립보드에도 복사 (복사해 둔 것은 그림으로 바뀌어요)"
+                              VerticalAlignment="Center" Checked="ChkShotClipboard_Click" Unchecked="ChkShotClipboard_Click"/>
+                </DockPanel>
+
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="인스턴트 리플레이" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="길이" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbReplay" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <TextBlock x:Name="TxtReplayDesc" Style="{StaticResource OptionDesc}" Margin="86,0,0,0"/>
+                <DockPanel Margin="0,8,0,6">
+                    <TextBlock Text="정리" Style="{StaticResource RowLabel}"/>
+                    <ComboBox x:Name="CbReplayLimit" Style="{StaticResource Combo}" SelectionChanged="Record_Changed"/>
+                </DockPanel>
+                <TextBlock Text="리플레이 파일만 · 오래된 것부터 휴지통으로 옮겨요 (녹화 · 스크린샷은 그대로)" Style="{StaticResource OptionDesc}" Margin="86,0,0,0"/>
+
+                <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8" Background="{DynamicResource PanelBg}"
+                        BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1">
+                    <DockPanel>
+                        <Button x:Name="BtnReplay" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="리플레이 저장 (F8)"
+                                Margin="6,0,0,0" Height="30" Click="BtnReplay_Click"/>
+                        <Button x:Name="BtnRecord" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="녹화 시작 (F9)"
+                                Margin="8,0,0,0" Height="30" Click="BtnRecord_Click"/>
+                        <TextBlock x:Name="TxtRecStatus" Style="{StaticResource LabelText}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ═══ 정보 (12-14 · 사용자의 다른 툴처럼) ═══ -->
+            <StackPanel x:Name="PageAbout" Visibility="Hidden">
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <TextBlock x:Name="TxtAboutVersion" DockPanel.Dock="Right" Style="{StaticResource SubText}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="정보" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+
+                <!-- 문장마다 줄을 나눈다 — 한 문단으로 두면 창 폭에서 단어 중간이 어색하게 넘어갔다(12-14 · 사용자) -->
+                <TextBlock Text="CaptureViewer" Style="{StaticResource LicenseName}"/>
+                <TextBlock Style="{StaticResource LicenseText}">
+                    <Run Text="캡처보드 화면을 지연 적게 띄우는 개인용 창이에요."/><LineBreak/>
+                    <Run Text="캡처 · 화면 그리기 · 소리 · 녹화를 직접 만들었고, 아이콘도 직접 그렸어요."/>
+                </TextBlock>
+
+                <Border Height="1" Background="{DynamicResource DividerBorder}" Margin="0,14"/>
+                <TextBlock Text="함께 들어 있는 것" Style="{StaticResource SubText}" Margin="0,0,0,10"/>
+
+                <TextBlock Text="나눔바른고딕 (글꼴)" Style="{StaticResource LicenseName}"/>
+                <TextBlock Style="{StaticResource LicenseText}" Margin="0,0,0,12">
+                    <Run Text="© NAVER Corporation · SIL Open Font License 1.1"/><LineBreak/>
+                    <Run Text="프로그램에 넣어 함께 배포할 수 있고, 글꼴만 따로 팔 수는 없어요."/><LineBreak/>
+                    <Hyperlink NavigateUri="https://openfontlicense.org" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource Cyan}">openfontlicense.org</Hyperlink>
+                </TextBlock>
+
+                <TextBlock Text="Vortice.Windows · SharpGen.Runtime (DirectX 연결)" Style="{StaticResource LicenseName}"/>
+                <TextBlock Style="{StaticResource LicenseText}" Margin="0,0,0,12">
+                    <Run Text="© Amer Koleci · SharpGen Contributors · MIT License"/><LineBreak/>
+                    <Run Text="화면 그리기(Direct3D 11 · Direct2D)에 써요."/><LineBreak/>
+                    <Hyperlink NavigateUri="https://github.com/amerkoleci/Vortice.Windows" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource Cyan}">Vortice.Windows</Hyperlink>
+                    <Run Text=" · "/>
+                    <Hyperlink NavigateUri="https://github.com/SharpGenTools/SharpGenTools" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource Cyan}">SharpGenTools</Hyperlink>
+                </TextBlock>
+
+                <TextBlock Text="Windows 기능" Style="{StaticResource LicenseName}"/>
+                <TextBlock Style="{StaticResource LicenseText}">
+                    <Run Text="DirectShow · Direct3D 11 · Direct2D · WASAPI · Media Foundation"/><LineBreak/>
+                    <Run Text="Windows 에 들어 있는 기능이라 함께 배포하는 것이 없어요."/><LineBreak/>
+                    <Run Text=".NET 10 데스크톱 런타임만 따로 설치해요."/>
+                </TextBlock>
+
+                <Border Height="1" Background="{DynamicResource DividerBorder}" Margin="0,14"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="설정 폴더 열기" Height="30"
+                            Margin="20,0,0,0" VerticalAlignment="Center" Click="BtnOpenSettingsFolder_Click"/>
+                    <TextBlock Style="{StaticResource LicenseText}" VerticalAlignment="Center">
+                        <Run Text="설정 파일(settings.json)이 있는 폴더예요."/><LineBreak/>
+                        <Run Text="이 파일을 지우면 처음 설정으로 돌아가요."/>
+                    </TextBlock>
+                </DockPanel>
+            </StackPanel>
+
+            <!-- ═══ 단축키 ═══ -->
+            <StackPanel x:Name="PageKeys" Visibility="Hidden">
+                <!-- 바꿀 수 있는 전역 단축키 (12-14 · 사용자의 다른 툴과 같은 방식) -->
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="녹화 단축키" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="스크린샷" Style="{StaticResource RowLabel}" Width="100"/>
+                    <Button x:Name="BtnKeyShot" Tag="Screenshot" Style="{StaticResource ToolButton}" Width="170" Height="30"
+                            HorizontalAlignment="Left" Click="HotkeyBox_Click"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="리플레이 저장" Style="{StaticResource RowLabel}" Width="100"/>
+                    <Button x:Name="BtnKeyReplay" Tag="Replay" Style="{StaticResource ToolButton}" Width="170" Height="30"
+                            HorizontalAlignment="Left" Click="HotkeyBox_Click"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock Text="녹화 시작 · 멈춤" Style="{StaticResource RowLabel}" Width="100"/>
+                    <Button x:Name="BtnKeyRecord" Tag="Record" Style="{StaticResource ToolButton}" Width="170" Height="30"
+                            HorizontalAlignment="Left" Click="HotkeyBox_Click"/>
+                </DockPanel>
+                <!-- 문장마다 줄을 나눈다 (창 폭에서 단어 중간이 넘어가지 않게) -->
+                <TextBlock Style="{StaticResource OptionDesc}">
+                    <Run Text="다른 앱을 보고 있을 때도 돼요."/><LineBreak/>
+                    <Run Text="칸을 누르고 원하는 키를 누르면 바뀌어요."/><LineBreak/>
+                    <Run Text="Backspace = 끄기 · Esc = 그대로"/><LineBreak/>
+                    <Run Text="F 키가 아니면 Ctrl · Alt · Shift · Win 과 함께 눌러요 (F11 · F12 도)."/>
+                </TextBlock>
+                <TextBlock x:Name="TxtHotkeyWarn" Style="{StaticResource OptionDesc}" Foreground="{DynamicResource Amber}"
+                           Margin="0,6,0,0" Visibility="Collapsed"/>
+
+                <DockPanel Style="{StaticResource SectionRow}">
+                    <Rectangle Width="2" Height="11" Fill="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="영상 창 단축키" Style="{StaticResource SectionLabel}" Margin="8,0,0,0"/>
+                    <Rectangle Height="1" Fill="{DynamicResource HairLine}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </DockPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/>
+                        <RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/><RowDefinition Height="21"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="S" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="설정" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="1" Text="우클릭" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="메뉴 (창 크기 · 녹화 · 스크린샷 · 전체 화면 …)" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="2" Text="F11 · 더블클릭" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="전체 화면 (Esc 나가기)" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="3" Text="1 · 2 · 3" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="창 크기 — 원본 (캡처 해상도 그대로) · 75% · 50%" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="4" Text="Tab" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="상태 패널" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="5" Text="← →" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="볼륨 5%" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="6" Text="M" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="음소거" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="7" Text="C · R" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="색 공식 · 범위" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="8" Text="G" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="8" Grid.Column="1" Text="프레임 생성 (실험)" Style="{StaticResource LabelText}"/>
+                    <TextBlock Grid.Row="9" Text="Alt+F4" Style="{StaticResource SubText}"/>
+                    <TextBlock Grid.Row="9" Grid.Column="1" Text="닫기 (녹화 중이면 파일을 마무리하고 닫아요)" Style="{StaticResource LabelText}"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- 바닥줄 -->
+        <Border Grid.Row="3" BorderBrush="{DynamicResource DividerBorder}" BorderThickness="0,1,0,0" Padding="16,9">
+            <TextBlock x:Name="TxtVersion" Style="{StaticResource LabelText}" Foreground="{DynamicResource TextDim}"/>
+        </Border>
+    </Grid>
+</Window>

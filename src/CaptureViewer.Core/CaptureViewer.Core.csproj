@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 캡처 · 렌더 · 오디오 엔진. UI 의존성 없음 (UI → Core 한 방향만 참조). -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CaptureViewer.Core</RootNamespace>
+    <!-- IMediaSample 을 vtable 로 직접 부른다 (프레임마다 RCW 를 만들지 않으려고) -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />
+    <PackageReference Include="Vortice.Direct2D1" Version="3.8.3" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+  </ItemGroup>
+
+</Project>

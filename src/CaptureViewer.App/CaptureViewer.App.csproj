@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 영상 창 (Win32 창 + D3D11) · 설정 창만 WPF (전용 스레드) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>CaptureViewer.App</RootNamespace>
+    <AssemblyName>CaptureViewer</AssemblyName>
+    <Version>1.3.0</Version>
+    <InformationalVersion>1.3</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- tools\make_icon.ps1 로 그린다 (어두운 바탕 · 시안 캡처 모서리 · 재생) -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CaptureViewer.Core\CaptureViewer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UseWPF 는 System.IO 를 기본 using 에서 뺀다(Shapes.Path 와 겹쳐서) — 우리는 Shapes 를 코드에서 쓰지 않는다 -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- OSD 글꼴 — 사용자 툴들과 같은 나눔바른고딕. 시스템에 설치하지 않고 실행 파일 옆 Fonts\ 에서 DirectWrite 로 읽는다 -->
+    <None Include="Fonts\NanumBarunGothic.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CaptureViewer.Core/CaptureViewer.Core.csproj" />
+    <Project Path="src/CaptureViewer.App/CaptureViewer.App.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DeviceProbe/DeviceProbe.csproj" />
+  </Folder>
+</Solution>

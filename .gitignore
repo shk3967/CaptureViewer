@@ -1,0 +1,39 @@
+# 빌드 산출물
+bin/
+obj/
+.vs/
+publish/
+/Release/
+*.user
+*.suo
+
+# IDE
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# NVIDIA Optical Flow SDK — DesignWorks SDK License 때문에 리포 · 배포본에 넣지 않는다 (실행 때 external/ 에서 읽기만)
+/external/
+Optical_Flow_SDK*
+NvOFFRUC*
+cudart64_*
+
+# 받아 둔 측정 도구 (인텔 PresentMon · 우리 코드 아님)
+/tools/PresentMon/
+
+# 설정은 %AppData%\CaptureViewer\settings.json 에 저장된다 — 혹시 생겨도 올리지 않는다(저장 폴더 경로 등 개인 PC 값)
+settings.json
+window.json
+
+# 측정 기록 · 녹화 · 화면 캡처 (게임 화면이 담긴다)
+*.log
+*.csv
+*.mp4
+*.bmp
+*.png
+*.zip

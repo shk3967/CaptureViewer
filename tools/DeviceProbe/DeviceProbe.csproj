@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 캡처 장치 확인용 콘솔 도구 (장치 목록 · 포맷 · 스트림 FPS · 동시 접근 시험). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>DeviceProbe</RootNamespace>
+    <AssemblyName>DeviceProbe</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CaptureViewer.Core\CaptureViewer.Core.csproj" />
+  </ItemGroup>
+
+</Project>
